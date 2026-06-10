@@ -28,27 +28,22 @@ public class Controlador implements ActionListener {
         v.btn3.addActionListener(this);
         v.btn4.addActionListener(this);
         
-        // --- PROCESO PASO A PASO AL PULSAR ACEPTAR ---
         v.btnAceptarNombre.addActionListener(e -> {
             String nombreIntroducido = v.txtNombre.getText().trim();
             if (nombreIntroducido.isEmpty()) {
                 nombreIntroducido = "Jugador " + (jugadorActualInput + 1);
             }
             
-            // Guardamos el nombre en la posición actual
             nombres[jugadorActualInput] = nombreIntroducido;
             v.txtNombre.setText(""); 
-            v.dlgNombre.setVisible(false); // Ocultamos el diálogo actual
+            v.dlgNombre.setVisible(false); 
             
-            // Pasamos al siguiente jugador de forma controlada
             jugadorActualInput++;
             
             if (jugadorActualInput < numJugadores) {
-                // Si aún quedan jugadores, configuramos el diálogo para el siguiente y lo mostramos
                 v.dlgNombre.setTitle("Nombre Jugador " + (jugadorActualInput + 1));
                 v.dlgNombre.setVisible(true);
             } else {
-                // Si ya tenemos todos los nombres, iniciamos la partida de forma segura
                 m.iniciarPartida(numJugadores);
                 v.ventanaJuego.setVisible(true);
                 actualizarPantallaJuego();
@@ -77,7 +72,6 @@ public class Controlador implements ActionListener {
             jugadorActualInput = 0;
             v.ventanaSeleccion.setVisible(false);
             
-            // Lanzamos el primer diálogo de nombre de forma individual
             v.dlgNombre.setTitle("Nombre Jugador 1");
             v.dlgNombre.setVisible(true);
         } else if (e.getSource() == v.btnRobar) {

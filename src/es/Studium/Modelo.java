@@ -11,7 +11,6 @@ import java.util.Collections;
 
 public class Modelo {
     private static final String DRIVER = "com.mysql.cj.jdbc.Driver";
-    // --- LÍNEA CORREGIDA CON EL PERMISO DE LLAVE PÚBLICA ---
     private static final String URL = "jdbc:mysql://localhost:3306/ranking?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true";
     private static final String USUARIO = "usuario_uno";
     private static final String CLAVE = "1234";
@@ -99,7 +98,6 @@ public class Modelo {
         }
     }
 
-    // --- El resto de métodos del juego (iniciarPartida, robarCarta, jugarCarta, etc.) se quedan exactamente igual ---
     public void iniciarPartida(int numJugadores) {
         mazo.clear();
         manos.clear();
